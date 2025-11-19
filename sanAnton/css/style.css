@@ -1,0 +1,575 @@
+/* Estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-verde: #2e8b57;
+    --color-verde-claro: #3cb371;
+    --color-azul: #4682b4;
+    --color-azul-claro: #87ceeb;
+    --color-blanco: #ffffff;
+    --color-gris-claro: #f5f5f5;
+    --color-gris: #e0e0e0;
+    --color-texto: #333333;
+    --color-texto-claro: #666666;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    line-height: 1.6;
+    color: var(--color-texto);
+    background-color: var(--color-blanco);
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Roboto', sans-serif;
+    margin-bottom: 1rem;
+    color: var(--color-azul);
+}
+
+h2 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header */
+header {
+    background-color: var(--color-blanco);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 50px;
+    margin-right: 1rem;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    color: var(--color-verde);
+    margin: 0;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav li {
+    margin-left: 1.5rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--color-texto);
+    font-weight: 600;
+    transition: color 0.3s;
+    padding: 0.5rem 0;
+    position: relative;
+}
+
+/* Pinta de verde al pasar el mouse sobre el texto */
+nav a:hover, nav a.active {
+    color: var(--color-verde);
+}
+
+/* Crea la línea verde abajo del texto */
+nav a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-verde);
+}
+
+/* Banner */
+.banner {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../img/banner.png') top/cover no-repeat;
+    color: var(--color-blanco);
+    padding: 4rem 0;
+    text-align: center;
+}
+
+.banner h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-blanco);
+}
+
+.banner p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Sección Nosotros */
+.nosotros {
+    padding: 4rem 0;
+}
+
+.nosotros-content {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* Ocupa mitad del ancho del contenedor padre flex */
+.nosotros-text {
+    flex: 1;
+}
+
+.nosotros-text ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.nosotros-text li {
+    margin-bottom: 0.5rem;
+}
+
+/* Ocupa la otra mitad del ancho del contenedor padre flex */
+.nosotros-img {
+    flex: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.nosotros-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Servicios destacados */
+.servicios-destacados {
+    padding: 4rem 0;
+    background-color: var(--color-gris-claro);
+}
+
+/* Crea columnas que ocupe cada una un minimo de 250px, y se crean tantas columnas como quepan en el ancho disponible.
+Si no hay espacio, las columnas bajan a la siguiente fila. Ajusta automáticamente la cantidad de columnas. */
+.servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.servicio-card {
+    background-color: var(--color-blanco);
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+/* Aplica el efecto de mover un poco la tarjeta hacia arriba al pasar el mouse sobre ella */
+.servicio-card:hover{
+    transform: translateY(-5px);
+}
+
+/* Aplica el cambio de color al titulo de la tarjeta por la que el mouse pase encima de ella */
+.servicio-card:hover .efecto-servicio {
+    color: var(--color-azul-claro);
+}
+
+.servicio-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.centrar-boton {
+    text-align: center;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--color-verde);
+    color: var(--color-blanco);
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: var(--color-verde-claro);
+}
+
+/* Page Header */
+.page-header {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.page-header h2 {
+    margin-bottom: 1rem;
+}
+
+/* Servicios detallados */
+.servicios-detallados {
+    padding: 2rem 0;
+}
+
+.servicio-detalle {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+/* 
+El reverse se realiza por los siguientes motivos:
+    1. Rompe la monotonía visual
+    2. Crea un diseño más dinámico 
+    3. Mejora la experiencia de usuario
+    4. Evita que el usuario se "aburra" con el mismo patrón
+
+    Por último, reverse se puede utilizar para resaltar ciertos elementos o secciones importantes.
+ */
+.servicio-detalle.reverse {
+    flex-direction: row-reverse;
+}
+
+.servicio-img, .servicio-info {
+    flex: 1;
+}
+
+.servicio-img img {
+    position: relative;
+    left: 25%;
+    width: 50%;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.otros-servicios {
+    margin-top: 3rem;
+}
+
+.servicios-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.servicio-item {
+    background-color: var(--color-gris-claro);
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+/* Tabla de vacunación */
+.tabla-vacunacion {
+    padding: 2rem 0;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+}
+
+th, td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-gris);
+}
+
+th {
+    background-color: var(--color-verde);
+    color: var(--color-blanco);
+}
+
+/* Aplica a todas las filas pares el color gris claro */
+tr:nth-child(even) {
+    background-color: var(--color-gris-claro);
+}
+
+.nota {
+    font-style: italic;
+    color: var(--color-texto-claro);
+    font-size: 0.9rem;
+}
+
+/* Equipo */
+.equipo {
+    padding: 2rem 0;
+}
+
+.miembro-equipo {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.miembro-equipo.reverse {
+    flex-direction: row-reverse;
+}
+
+.foto-miembro, .info-miembro {
+    flex: 1;
+}
+
+.foto-miembro img {
+    width: 50%;
+    position: relative;
+    left: 25%;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cargo {
+    font-style: italic;
+    color: var(--color-texto-claro);
+    margin-bottom: 1rem;
+}
+
+.otros-miembros {
+    margin-top: 3rem;
+}
+
+.miembros-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.miembro-breve {
+    background-color: var(--color-gris-claro);
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+/* Contacto */
+.contacto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    padding: 2rem 0;
+}
+
+.formulario-contacto, .info-contacto {
+    background-color: var(--color-gris-claro);
+    padding: 2rem;
+    border-radius: 8px;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-gris);
+    border-radius: 4px;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.contacto-item {
+    margin-bottom: 1.5rem;
+}
+
+.horarios li {
+    margin-bottom: 0.5rem;
+    list-style: none;
+}
+
+.horarios span {
+    font-weight: 600;
+}
+
+/* Mapa */
+.mapa {
+    padding: 2rem 0;
+}
+
+.mapa-container {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Footer */
+footer {
+    background-color: var(--color-verde);
+    color: var(--color-blanco);
+    padding: 2rem 0 1rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-section h3 {
+    color: var(--color-blanco);
+    margin-bottom: 1rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-links a {
+    color: var(--color-blanco);
+    text-decoration: none;
+    transition: opacity 0.3s;
+}
+
+.social-links a:hover {
+    opacity: 0.8;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive */
+/* Esto aplica a tablets (<= 768px) */
+@media (max-width: 768px) {
+    /* 1. HEADER - Cambia a columna */
+    header .container {
+        flex-direction: column;
+    }
+    
+    /* 2. MENÚ - Ajusta navegación */
+    nav ul {
+        margin-top: 1rem; /* Espacio arriba del menú */
+        flex-wrap: wrap; /* Los items pueden pasar a nueva línea */
+        justify-content: center; 
+    }
+    
+    nav li {
+        margin: 0.5rem; /* Espacio reducido entre items */
+    }
+    
+    /* 3. BANNER - Texto más pequeño */
+    .banner h2 {
+        font-size: 2rem; /* Título más chico */
+    }
+    
+    /* 4. SECCIONES - Cambia a columna */
+    .nosotros-content, 
+    .servicio-detalle, 
+    .miembro-equipo {
+        flex-direction: column; /* Imagen arriba, texto abajo */
+    }
+    
+    /* 5. ELIMINA EL EFECTO REVERSE */
+    .servicio-detalle.reverse, 
+    .miembro-equipo.reverse {
+        flex-direction: column;
+    }
+    
+     /* 6. CONTACTO - Una columna */
+    .contacto {
+        grid-template-columns: 1fr; /* Formulario arriba, info abajo */
+    }
+    
+    /* 7. GRIDS - Una columna */
+    .servicios-grid,
+    .servicios-lista,
+    .miembros-lista {
+        grid-template-columns: 1fr; /* Todos los items en columna */
+    }
+    
+    /* 8. FOOTER - Una columna centrada */
+    .footer-content {
+        grid-template-columns: 1fr; /* Una columna */
+        text-align: center;
+    }
+    
+    .social-links {
+        justify-content: center; /* Iconos centrados */
+    } 
+}
+
+/* PARA MÓVILES PEQUEÑOS (≤ 480px): */
+@media (max-width: 480px) {
+    /* 1. LOGO - Cambia a columna */
+    .logo {
+        flex-direction: column; /* Logo arriba, texto abajo */
+        text-align: center;
+    }
+    
+    .logo img {
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+    }
+    
+    /* 2. BANNER - Más compacto */
+    .banner {
+        padding: 2rem 0; /* Menos espacio interno */
+    }
+    
+    .banner h2 {
+        font-size: 1.5rem;
+    }
+    
+    .banner p {
+        font-size: 1rem;
+    }
+    
+    /* 3. TODOS LOS TÍTULOS H2 MÁS PEQUEÑOS */
+    h2 {
+        font-size: 1.5rem;
+    }
+}

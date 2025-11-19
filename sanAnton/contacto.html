@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Veterinaria SAN ANTON</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="img/logo.jpg" alt="Logo Veterinaria SAN ANTON">
+                <h1>Veterinaria SAN ANTON</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="empleados.html">Empleados</a></li>
+                    <li><a href="contacto.html" class="active">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="page-header">
+            <h2>Contacto</h2>
+            <p>Estamos aquí para ayudarte. Contáctanos para cualquier consulta sobre tu mascota</p>
+        </section>
+
+        <section class="contacto">
+            <div class="formulario-contacto">
+                <h3>Envíanos un mensaje</h3>
+                <form>
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono (opcional)</label>
+                        <input type="tel" id="telefono" name="telefono">
+                    </div>
+                    <div class="form-group">
+                        <label for="mascota">Mascota (especie/raza)</label>
+                        <input type="text" id="mascota" name="mascota">
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Enviar mensaje</button>
+                </form>
+            </div>
+
+            <div class="info-contacto">
+                <h3>Información de contacto</h3>
+                <div class="contacto-item">
+                    <h4>Dirección</h4>
+                    <p>Av. San Martín 1234, Rosario, Santa Fe</p>
+                </div>
+                <div class="contacto-item">
+                    <h4>Teléfono</h4>
+                    <p>(0341) 456-7890</p>
+                </div>
+                <div class="contacto-item">
+                    <h4>Email</h4>
+                    <p>info@veterinariasananton.com</p>
+                </div>
+                <div class="contacto-item">
+                    <h4>Horarios de atención</h4>
+                    <ul class="horarios">
+                        <li><span>Lunes a Viernes:</span> 8:00 - 20:00 hs</li>
+                        <li><span>Sábados:</span> 9:00 - 14:00 hs</li>
+                        <li><span>Domingos:</span> Solo urgencias</li>
+                        <li><span>Urgencias 24h:</span> Disponible</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="mapa">
+            <h3>Nuestra ubicación</h3>
+            <div class="mapa-container">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3347.987047255549!2d-60.65000072364128!3d-32.95283167358653!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95b7ab11d0eb49c3%3A0x11f1d3d54f950dd0!2sRosario%2C%20Santa%20Fe!5e0!3m2!1ses!2sar!4v1699999999999!5m2!1ses!2sar"
+                    width="100%" height="400"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy">
+                </iframe>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Dirección</h3>
+                    <p>Av. San Martín 1234, Rosario, Santa Fe</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Teléfono</h3>
+                    <p>(0341) 456-7890</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Redes Sociales</h3>
+                    <div class="social-links">
+                        <a href="#">Facebook</a>
+                        <a href="#">Instagram</a>
+                        <a href="#">Twitter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Veterinaria SAN ANTON. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
